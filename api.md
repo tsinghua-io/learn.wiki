@@ -41,6 +41,30 @@ RESTFUL API
 
 每种资源都有 `shallow` 版本和 `full` 版本，shallow 版本用作预览。
 
+### Response相关
+
+Response的`Content-Type` header，若无特别说明，都需指定为
+```
+Content-Type: application/json; charset=utf-8
+```
+如果需要返回的json中有属性为 `null`， 不返回该属性。
+
+Response可能返回的`HTTP status code`如下：
+* `200 Ok`： `GET`成功。同时response header里需要现在该资源的etag。
+* `201 Created`：POST新建成功或者PUT更新成功。同时response header里需要现在该资源的etag。
+* `304 Not Modified`：将服务器端资源计算的etag与request header里的etag对比，如果资源没有改变。
+* `400 Bad Request`：请求的语法或格式不正确。如果需要提供进一步详细的错误信息，返回的json采取以下格式：
+  ```javascript
+  {
+    errors: {
+      name: "<具体错误原因   eg.表单哪里不合法等>"
+    }
+  ｝
+  ```
+
+* `401 Unauthorized`：用户没有权限访问某资源。
+* `401 Unauthorized`：该资源不存在。使用与`用户无权限访问资源时`一样的返回值(而不是`404 Not Found`)，避免向无权限用户透露资源的存在信息。
+
 ### Users
 
 #### TYPE

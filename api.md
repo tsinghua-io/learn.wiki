@@ -36,7 +36,7 @@ api.learn.tsinghua.edu.cn/v1
         * 客户端行为: 之后每个api的请求都会带上url参数 `?access_token=<token>`
 
 
-RESTFUL API
+API设计
 ----------------
 
 每种资源都有 `shallow` 版本和 `full` 版本，shallow 版本用作预览。
@@ -64,6 +64,10 @@ Response可能返回的`HTTP status code`如下：
 
 * `401 Unauthorized`：用户没有权限访问某资源。
 * `401 Unauthorized`：该资源不存在。使用与`用户无权限访问资源时`一样的返回值(而不是`404 Not Found`)，避免向无权限用户透露资源的存在信息。
+
+
+Resources and Actions
+------------------------
 
 ### Users
 

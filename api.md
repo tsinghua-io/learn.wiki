@@ -1,45 +1,22 @@
 API Document
 ================
 
+## Header
+
 ### ROOT URL
 
-api.learn.tsinghua.edu.cn/v1
+    api.learn.tsinghua.edu.cn/v1
 
-### 中英支持
+### 多语言支持
 
-使用 HTTP Header 中的 `Accept-Language`
+使用 HTTP Header 中的 `Accept-Language`。
+
+- `zh-CN` 简体中文
+- `en` 英文
 
 ### Authentications
 
-* `/login/`
-    * `PUT` 登录用户
-        * 参数:
-        ```javascript
-            {
-                "id": "<学号>",
-                "password": "<密码>"
-            }
-        ```
-
-        * 服务器行为: 服务器随机生成一个token，并存储下来，设置一个expire时间。由于可能有多个设备，需要存储多个token。
-        * 返回:
-        ```javascript
-            {
-              "status": true, // false
-              "access_token": "<token>", // 服务器随机生成
-              "error": null, // 如果status为false, 则为一个说明失败原因的字符串
-              "user": {
-                // <shallow user>
-              }
-            }
-        ```
-        * 客户端行为: 之后每个api的请求都会带上url参数 `?access_token=<token>`
-
-
-API设计
-----------------
-
-每种资源都有 `shallow` 版本和 `full` 版本，shallow 版本用作预览。
+使用 HTTP basic authentications。
 
 ### Response相关
 
@@ -66,56 +43,44 @@ Response可能返回的`HTTP status code`如下：
 * `401 Unauthorized`：该资源不存在。使用与`用户无权限访问资源时`一样的返回值(而不是`404 Not Found`)，避免向无权限用户透露资源的存在信息。
 
 
-Resources and Actions
-------------------------
+## Resources and Actions
 
 ### Users
 
 #### TYPE
 
 ```javascript
-  {
-  "id": "<学号>",
-  "name": "<名字>",
-  "department": "<院系>",
-  "type": "undergraduate",  // master, phd, teacher
-
-  // Only in full type.
-  "class": "<班级>", // 可能为null
-  "gender": "male",  // female, unknown
-  "email": "<email>", // 可能为null
-  "phone": "<phone number>" // 可能为null
-  }
+{
+    "id": "<学号>",
+    "name": "<名字>",
+    "department": "<院系>",
+    "type": "undergraduate",  // master, phd, teacher
+    "class": "<班级>", // 可能为null
+    "gender": "male",  // female, unknown
+    "email": "<email>", // 可能为null
+    "phone": "<phone number>" // 可能为null
+}
 ```
 
 #### ACTIONS
 
-* `/users/{id}`
 * `/users/me`
-    * `GET` 获取某人信息
-        * 返回：full_user
-    * `PUT` 更新某人信息
-        * 参数：
-        ```javascript
-        {
+    * `GET` 获取个人信息，返回 User
+    * `PUT` 更新个人信息，返回 User
+    ```javascript
+    {
         "email": "<new_email>",
         "phone": "<new_phone_number>"
-        }
-        ```
-        * 返回：full_user
-        * 权限：本人
+    }
+    ```
 * `/users/{id}/teaching`
-    * `GET` 所教的课列表
-        * 返回：shallow_course 列表
+    * `GET` 所教的课列表，返回 Course 列表
 * `/user/{id}/coteach`
-    * `GET` 合教的课列表
-        * 返回：shallow_course 列表
+    * `GET` 合教的课列表，返回 Course 列表
 * `/users/{id}/attending`
-    * `GET` 上的课列表
-        * 返回：shallow_course 列表
+    * `GET` 上的课列表，返回 Course 列表
 * `/users/{id}/assisting`
-    * `GET` 担任助教的课列表
-        * 返回：shallow_course 列表
+    * `GET` 担任助教的课列表，返回 Course 列表
 
 ### Courses
 
